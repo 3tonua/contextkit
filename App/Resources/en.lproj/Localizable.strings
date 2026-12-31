@@ -1,0 +1,12 @@
+"app.name" = "ContextKit";
+"demo.banner" = "Demo";
+"empty.title" = "Drop a project folder";
+"empty.subtitle" = "Choose files and changes, inspect every character, then copy or export. Nothing is sent to a model.";
+"action.open" = "Open Folder…";
+"action.copy" = "Copy";
+"action.export" = "Export…";
+"action.build" = "Build Pack";
+"action.changed" = "Changed Files";
+"status.stale" = "Preview is stale — rebuild before copy or export";
+"status.ready" = "Reviewed snapshot";
+"detector.limit" = "The detector cannot guarantee finding every secret.";
