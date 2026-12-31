@@ -10,13 +10,19 @@ public enum PackRenderer {
         changes: [GitChange],
         untracked: [(path: String, content: String)]
     ) -> String {
+        let orderedFiles = files.sorted { $0.path < $1.path }
+        let orderedChanges = changes.sorted {
+            if $0.relativePath != $1.relativePath { return $0.relativePath < $1.relativePath }
+            return $0.kind.rawValue < $1.kind.rawValue
+        }
+        let orderedUntracked = untracked.sorted { $0.path < $1.path }
         switch format {
         case .markdown:
-            return markdown(mode: mode, task: task, continueFields: continueFields, files: files, changes: changes, untracked: untracked)
+            return markdown(mode: mode, task: task, continueFields: continueFields, files: orderedFiles, changes: orderedChanges, untracked: orderedUntracked)
         case .plainText:
-            return plain(mode: mode, task: task, continueFields: continueFields, files: files, changes: changes, untracked: untracked)
+            return plain(mode: mode, task: task, continueFields: continueFields, files: orderedFiles, changes: orderedChanges, untracked: orderedUntracked)
         case .xml:
-            return xml(mode: mode, task: task, continueFields: continueFields, files: files, changes: changes, untracked: untracked)
+            return xml(mode: mode, task: task, continueFields: continueFields, files: orderedFiles, changes: orderedChanges, untracked: orderedUntracked)
         }
     }
 

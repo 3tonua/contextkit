@@ -163,7 +163,10 @@ struct RootView: View {
                 .font(.caption.weight(.semibold))
             TextEditor(text: $model.taskText)
                 .font(.body)
+                .scrollContentBackground(.hidden)
+                .padding(6)
                 .frame(minHeight: 70, maxHeight: 110)
+                .background(Color(nsColor: .textBackgroundColor))
                 .overlay(RoundedRectangle(cornerRadius: 6).stroke(.separator))
                 .onChange(of: model.taskText) { _, _ in model.markStaleAndRebuild() }
             if model.mode == .continueElsewhere {
@@ -355,7 +358,7 @@ struct FileTreeView: View {
                 }
             }
         } else if node.isDirectory && node.skipReason == nil {
-            DisclosureGroup {
+            DisclosureGroup(isExpanded: .constant(true)) {
                 ForEach(node.children) { child in
                     FileTreeView(node: child, model: model)
                 }

@@ -174,6 +174,10 @@ final class AppModel {
         if isDemo {
             selectedPaths = Set(tree.selectableFilePaths().filter { $0.hasSuffix(".md") || $0.hasSuffix(".swift") })
             markStaleAndRebuild()
+        } else if AppLaunch.openFolder != nil {
+            selectedPaths = Set(tree.selectableFilePaths())
+            if taskText.isEmpty { taskText = "Review the selected files." }
+            markStaleAndRebuild()
         }
     }
 

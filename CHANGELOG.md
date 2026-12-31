@@ -7,3 +7,4 @@
 - Local secret-path blocking and pack-wide scanning with automatic masking.
 - Markdown, plain text and XML export. Preview bytes match the exported file.
 - Demo mode with fictional files, temporary storage and an isolated pasteboard.
+- Launch flags `--demo`, `--open`, and `--appearance` for local checks.

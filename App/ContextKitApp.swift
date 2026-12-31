@@ -12,8 +12,11 @@ struct ContextKitApp: App {
                 .frame(minWidth: 980, minHeight: 620)
                 .onAppear {
                     appDelegate.model = model
+                    AppLaunch.applyAppearance()
                     if AppModel.isDemoLaunch && !model.isDemo {
                         model.startDemo()
+                    } else if let folder = AppLaunch.openFolder, !model.isDemo {
+                        model.open(root: folder)
                     }
                 }
         }
@@ -54,8 +57,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
+        AppLaunch.applyAppearance()
         if AppModel.isDemoLaunch {
             model?.startDemo()
+        } else if let folder = AppLaunch.openFolder, model?.isDemo != true {
+            model?.open(root: folder)
         }
     }
 
@@ -73,5 +79,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
+    }
+}
+
+enum AppLaunch {
+    static var openFolder: URL? {
+        let args = CommandLine.arguments
+        guard let index = args.firstIndex(of: "--open"), index + 1 < args.count else { return nil }
+        return URL(fileURLWithPath: args[index + 1], isDirectory: true)
+    }
+
+    static func applyAppearance() {
+        let args = CommandLine.arguments
+        guard let index = args.firstIndex(of: "--appearance"), index + 1 < args.count else { return }
+        switch args[index + 1] {
+        case "dark":
+            NSApp.appearance = NSAppearance(named: .darkAqua)
+        case "light":
+            NSApp.appearance = NSAppearance(named: .aqua)
+        default:
+            break
+        }
     }
 }

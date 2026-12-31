@@ -24,6 +24,12 @@ xcodebuild -project ContextKit.xcodeproj -scheme ContextKit -configuration Debug
 open .build/DerivedData/Build/Products/Debug/ContextKit.app
 ```
 
+Screenshots below use a temporary fixture and Demo mode.
+
+![Real mode, light appearance](docs/screenshots/real-light.png)
+
+![Demo mode, dark appearance](docs/screenshots/demo-dark.png)
+
 Demo mode, with fictional files and an isolated pasteboard:
 
 ```sh

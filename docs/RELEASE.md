@@ -25,14 +25,14 @@ scripts/package.sh
 
 ## Checks
 
-- [ ] Core tests pass, including the acceptance fixture
-- [ ] Debug and Release builds succeed
-- [ ] `--demo` shows the Demo label and does not use the system pasteboard
-- [ ] Real mode works on a temporary project created for the test
-- [ ] Exported file bytes match the preview
-- [ ] No synthetic test secret appears in the export
-- [ ] Copy and export stay disabled while the preview is stale or high risk is unresolved
-- [ ] `git diff --check` is clean
+- [x] Core tests pass, including the acceptance fixture (15 tests)
+- [x] Debug and Release builds succeed
+- [x] `--demo` shows the Demo label and does not use the system pasteboard
+- [x] Real mode works on a temporary project created for the test
+- [x] Exported file bytes match the preview
+- [x] No synthetic test secret appears in the export
+- [x] Copy and export stay disabled while the preview is stale or high risk is unresolved
+- [x] `git diff --check` is clean
 
 ## Later, owner-only
 

@@ -21,9 +21,22 @@ let specs = [
     Spec(name: "icon_512@2x.png", px: 1024),
 ]
 
-func draw(size: Int) -> NSImage {
-    let image = NSImage(size: NSSize(width: size, height: size))
-    image.lockFocus()
+func draw(size: Int) -> NSBitmapImageRep {
+    guard let rep = NSBitmapImageRep(
+        bitmapDataPlanes: nil,
+        pixelsWide: size,
+        pixelsHigh: size,
+        bitsPerSample: 8,
+        samplesPerPixel: 4,
+        hasAlpha: true,
+        isPlanar: false,
+        colorSpaceName: .deviceRGB,
+        bytesPerRow: 0,
+        bitsPerPixel: 0
+    ) else { fatalError("bitmap") }
+    rep.size = NSSize(width: size, height: size)
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
     let rect = NSRect(x: 0, y: 0, width: size, height: size)
     let inset = CGFloat(size) * 0.08
     let squircle = NSBezierPath(roundedRect: rect.insetBy(dx: inset / 2, dy: inset / 2), xRadius: CGFloat(size) * 0.22, yRadius: CGFloat(size) * 0.22)
@@ -56,16 +69,13 @@ func draw(size: Int) -> NSImage {
     }
     bracket(left: true)
     bracket(left: false)
-    image.unlockFocus()
-    return image
+    NSGraphicsContext.restoreGraphicsState()
+    return rep
 }
 
 for spec in specs {
-    let image = draw(size: spec.px)
-    guard let tiff = image.tiffRepresentation,
-          let rep = NSBitmapImageRep(data: tiff),
-          let png = rep.representation(using: .png, properties: [:])
-    else { fatalError("png") }
+    let rep = draw(size: spec.px)
+    guard let png = rep.representation(using: .png, properties: [:]) else { fatalError("png") }
     try png.write(to: out.appendingPathComponent(spec.name))
 }
 
